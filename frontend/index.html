@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solace — Empathetic AI Companion</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Conversations and resources">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div>
+          <h1>Solace</h1>
+          <p>Empathetic AI Companion</p>
+        </div>
+      </div>
+
+      <button id="new-chat-btn" class="btn-primary" type="button">
+        + New Check-In
+      </button>
+
+      <div class="sidebar-section-label">Recent Conversations</div>
+      <nav id="conversation-list" class="conversation-list" aria-label="Saved conversations"></nav>
+
+      <div class="sidebar-footer">
+        <button id="open-coping-btn" class="btn-secondary" type="button">
+          Healthy Coping Toolkit
+        </button>
+        <button id="open-crisis-btn" class="btn-ghost-alert" type="button">
+          Crisis &amp; Professional Support
+        </button>
+      </div>
+    </aside>
+
+    <main class="chat-area">
+      <header class="top-banner">
+        <div class="disclaimer-pill" role="note">
+          <span class="dot" aria-hidden="true"></span>
+          <span>
+            <strong>AI Companion Notice:</strong> I am an AI companion, not a licensed therapist,
+            psychologist, or doctor, and not a replacement for professional mental health care.
+          </span>
+        </div>
+        <span id="provider-badge" class="provider-badge">Offline Mode</span>
+      </header>
+
+      <section id="crisis-banner" class="crisis-banner hidden" role="alert" aria-live="assertive">
+        <div class="crisis-banner-header">
+          <strong>Immediate Support &amp; Safety Resources</strong>
+          <button id="dismiss-crisis-btn" class="icon-btn" type="button" aria-label="Hide banner">&times;</button>
+        </div>
+        <p id="crisis-summary"></p>
+        <ul id="crisis-contacts"></ul>
+      </section>
+
+      <section id="messages" class="messages" aria-live="polite" aria-label="Conversation messages"></section>
+
+      <div id="starter-prompts" class="starter-prompts">
+        <button class="chip" type="button" data-prompt="I've been feeling overwhelmed with everything on my plate lately.">
+          Feeling overwhelmed
+        </button>
+        <button class="chip" type="button" data-prompt="I'm anxious about upcoming changes and can't settle my thoughts.">
+          Anxious thoughts
+        </button>
+        <button class="chip" type="button" data-prompt="I've felt lonely this week and just need a supportive space to talk.">
+          Feeling lonely
+        </button>
+        <button class="chip" type="button" data-prompt="I don't need advice right now—I just needed to vent for a minute.">
+          Just need to vent
+        </button>
+      </div>
+
+      <form id="chat-form" class="composer" autocomplete="off">
+        <label for="message-input" class="sr-only">Share what's on your mind</label>
+        <textarea
+          id="message-input"
+          rows="2"
+          maxlength="4000"
+          placeholder="Share what's on your mind... (Press Enter to send, Shift+Enter for a new line)"
+          required
+        ></textarea>
+        <button id="send-btn" class="btn-send" type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Coping Toolkit & Crisis Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Healthy Coping Toolkit</h2>
+        <button id="close-modal-btn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
